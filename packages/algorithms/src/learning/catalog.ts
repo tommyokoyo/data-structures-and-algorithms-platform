@@ -31,6 +31,7 @@ export type LearningNavigationGroup = {
 };
 
 const learningGroups = [
+  { id: "start-here", title: "Start Here", order: 0 },
   { id: "fundamentals", title: "Fundamentals", order: 10 },
   { id: "data-structures", title: "Data Structures", order: 20 },
   { id: "sorting", title: "Sorting", order: 30 },
@@ -50,6 +51,18 @@ const sortingEntries = sortingAlgorithmRegistry.listByCategory("sorting").map((a
 }));
 
 export const learningCatalogEntries: readonly LearningCatalogEntry[] = [
+  {
+    id: "introduction",
+    type: "concept",
+    groupId: "start-here",
+    title: "Introduction",
+    slug: "introduction",
+    href: "/learn/introduction",
+    description: "Build the first mental model for algorithms, data structures, complexity, and active learning.",
+    order: 1,
+    progressionOrder: 0,
+    status: "available",
+  },
   ...sortingEntries,
   {
     id: "sorting-comparison",

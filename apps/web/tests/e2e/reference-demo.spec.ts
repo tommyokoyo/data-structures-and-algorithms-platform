@@ -88,6 +88,60 @@ test("bubble sort learner journey", async ({ page }) => {
   await expect(page.getByTestId("array-value-3")).toContainText("4");
 });
 
+test("introduction onboarding journey", async ({ page }) => {
+  await page.goto("/learn/introduction");
+  const lessonNav = page.getByRole("navigation", { name: "Learning navigation" });
+  await expect(lessonNav).toContainText("Start Here");
+  await expect(lessonNav.getByRole("link", { name: /Introduction/ })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("heading", { name: "Introduction to Algorithms" })).toBeVisible();
+
+  const demo = page.getByTestId("maximum-demo");
+  await demo.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByTestId("maximum-decision")).toContainText("New maximum = 9");
+  await demo.getByRole("button", { name: "Next", exact: true }).click();
+  await demo.getByRole("button", { name: "Next", exact: true }).click();
+  await demo.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByTestId("maximum-decision")).toContainText("Result = 9");
+
+  const strategies = page.getByTestId("same-problem-different-algorithms");
+  for (const name of ["Bubble Sort", "Selection Sort", "Insertion Sort", "Merge Sort", "Quick Sort"]) {
+    await expect(strategies).toContainText(name);
+  }
+  await expect(page.getByTestId("data-structure-definition")).toContainText("Heap");
+  await expect(page.getByTestId("data-structure-definition")).toContainText("Graph");
+  await expect(page.getByTestId("complexity-introduction")).toContainText("O(n^2)");
+  await expect(page.getByTestId("platform-learning-model")).toContainText("Prediction");
+  await expect(page.getByTestId("source-and-trace-onboarding")).toContainText("Pseudocode");
+
+  await page.getByRole("link", { name: "Open Sorting Comparison Laboratory" }).click();
+  await expect(page).toHaveURL(/\/learn\/sorting\/compare/);
+  await expect(page.getByRole("heading", { name: "Sorting Comparison Laboratory" })).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/learn\/introduction/);
+  await page.getByRole("link", { name: "Start with Bubble Sort" }).first().click();
+  await expect(page).toHaveURL(/\/learn\/sorting\/bubble-sort/);
+  await expect(page.getByRole("heading", { name: "Bubble Sort", exact: true })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Learning progression" }).getByRole("link", { name: /Previous\s+Introduction/ })).toBeVisible();
+
+  await openAppearanceMenu(page);
+  await page.getByRole("menuitemradio", { name: /Dark/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("navigation", { name: "Learning navigation" })).toContainText("Start Here");
+
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/learn/introduction");
+  await page.getByRole("button", { name: /Menu/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Learning navigation drawer" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText("Start Here");
+  await expect(drawer.getByRole("link", { name: /Introduction/ })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("button", { name: "Close navigation" }).click();
+  await expect(drawer).toHaveCount(0);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflow).toBe(false);
+});
+
 test("guided prediction journey", async ({ page }) => {
   await page.goto("/learn/sorting/bubble-sort");
   await page.getByLabel("Guided prediction mode").check();
