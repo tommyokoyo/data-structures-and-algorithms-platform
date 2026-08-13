@@ -8,9 +8,6 @@ importers:
 
   .:
     devDependencies:
-      '@opennextjs/cloudflare':
-        specifier: ^1.20.2
-        version: 1.20.2(next@15.5.21(@babel/core@7.29.7)(@playwright/test@1.61.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(wrangler@4.120.1)
       '@playwright/test':
         specifier: ^1.55.0
         version: 1.61.1
@@ -62,9 +59,6 @@ importers:
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.1)(jsdom@25.0.1)(terser@5.16.9)
-      wrangler:
-        specifier: ^4.120.1
-        version: 4.120.1
 
   apps/web:
     dependencies:
@@ -90,6 +84,9 @@ importers:
         specifier: ^5.0.2
         version: 5.0.14(@types/react@19.2.17)(react@19.2.8)
     devDependencies:
+      '@opennextjs/cloudflare':
+        specifier: ^1.20.2
+        version: 1.20.2(next@15.5.21(@babel/core@7.29.7)(@playwright/test@1.61.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(wrangler@4.120.1)
       '@playwright/test':
         specifier: ^1.55.0
         version: 1.61.1
@@ -123,6 +120,9 @@ importers:
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.1)(jsdom@25.0.1)(terser@5.16.9)
+      wrangler:
+        specifier: ^4.120.1
+        version: 4.120.1
 
   packages/algorithm-engine:
     dependencies:
